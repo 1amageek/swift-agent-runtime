@@ -10,8 +10,8 @@ switching logic.
 
 ```mermaid
 flowchart LR
-    Mesh["AgentMesh.AgentRuntime"] <-- Codex["CodexAgentRuntime"]
-    Mesh <-- Claude["ClaudeAgentRuntime"]
+    Codex["CodexAgentRuntime"] --> Mesh["AgentMesh.AgentRuntime"]
+    Claude["ClaudeAgentRuntime"] --> Mesh
     Switch["SwitchableAgentRuntime"] --> Codex
     Switch --> Claude
     Codex --> CodexCLI["codex CLI"]
@@ -108,4 +108,3 @@ configurations and provide an interaction UI through `AgentTurnCoordinator`.
 ```bash
 swift test
 ```
-
